@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy Birthday Ayesha 🎆</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- ✅ Linked CSS -->
+</head>
+<body>
+  <canvas id="c"></canvas>
+
+  <div class="overlayText">
+    <div id="quote" class="text">YOU LIGHT UP MY WORLD LIKE NOBODY ELSE</div>
+    <div id="hb" class="text hb">HAPPY BIRTHDAY AYESHA!</div>
+  </div>
+
+  <script src="script.js"></script> <!-- ✅ Linked JS -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const audio = new Audio("music.mp3");
+  audio.volume = 0.6;
+  audio.loop = false;
+
+  // Try autoplay right away
+  const playPromise = audio.play();
+
+  if (playPromise !== undefined) {
+    playPromise
+      .then(() => {
+        console.log("Music playing automatically 🎵");
+      })
+      .catch(err => {
+        console.warn("Autoplay blocked, trying silent start...");
+        // start muted first, then fade in
+        audio.muted = true;
+        audio.play().then(() => {
+          setTimeout(() => {
+            audio.muted = false; // unmute after a short delay
+          }, 1000);
+        });
+      });
+  }
+});
+</script>
+
+  </script>
+</body>
+</html>
+
